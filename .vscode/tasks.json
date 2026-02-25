@@ -1,0 +1,97 @@
+{
+  "version": "2.0.0",
+  "inputs": [
+    {
+      "id": "backendScript",
+      "type": "pickString",
+      "description": "Selecciona el script del backend a ejecutar",
+      "options": [
+        "dev",
+        "dev:api"
+      ],
+      "default": "dev"
+    }
+  ],
+  "tasks": [
+    {
+      "label": "Correr Backend",
+      "type": "shell",
+      "command": "npm run ${input:backendScript}",
+      "options": {
+        "cwd": "${workspaceFolder}/backend"
+      },
+      "isBackground": true,
+      "presentation": {
+        "group": "Fullstack",
+        "panel": "dedicated",
+        "clear": true,
+        "reveal": "always",
+        "focus": false
+      },
+      "problemMatcher": {
+        "owner": "custom",
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^\\[nodemon\\] starting",
+          "endsPattern": "watching extensions|REST API"
+        },
+        "pattern": {
+          "regexp": "^.*$"
+        }
+      }
+    },
+    {
+      "label": "Correr Frontend",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": {
+        "cwd": "${workspaceFolder}/frontend"
+      },
+      "isBackground": true,
+      "presentation": {
+        "group": "Fullstack",
+        "panel": "dedicated",
+        "clear": true,
+        "reveal": "always",
+        "focus": false
+      },
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "^.*$"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".*",
+          "endsPattern": ".*"
+        }
+      }
+    },
+    {
+      "label": "Abrir Navegador",
+      "type": "process",
+      "command": "cmd",
+      "args": [
+        "/c",
+        "timeout 3 > NUL && start http://localhost:3000"
+      ],
+      "presentation": {
+        "reveal": "never"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "🚀 Iniciar App Completa (Backend + Frontend)",
+      "dependsOn": [
+        "Correr Backend",
+        "Correr Frontend",
+        "Abrir Navegador"
+      ],
+      "dependsOrder": "parallel",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}
