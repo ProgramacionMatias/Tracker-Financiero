@@ -12,49 +12,49 @@ export class Goal extends Model {
         primaryKey: true,
         defaultValue: DataType.UUIDV4,
     })
-    id!: string;
+    declare id: string;
 
     @ForeignKey(() => User)
     @Column({
         type: DataType.UUID,
         allowNull: false,
     })
-    userId!: string;
+    declare userId: string;
 
     @BelongsTo(() => User)
-    user!: User;
+    declare user: User;
 
     @Column({
         type: DataType.STRING(255),
         allowNull: false,
     })
-    name!: string;
+    declare name: string;
 
     @Column({
         type: DataType.DECIMAL(12, 2),
         allowNull: false,
     })
-    targetAmount!: number;
+    declare targetAmount: number;
 
     @Column({
         type: DataType.DECIMAL(12, 2),
         allowNull: false,
         defaultValue: 0,
     })
-    currentAmount!: number;
+    declare currentAmount: number;
 
     @Column({
         type: DataType.DATEONLY,
         allowNull: false,
     })
-    deadline!: Date;
+    declare deadline: Date;
 
     @Column({
         type: DataType.STRING(7),
         allowNull: true,
     })
-    color!: string;
+    declare color: string;
 
     @HasMany(() => Transaction)
-    transactions!: Transaction[];
+    declare transactions: Transaction[];
 }

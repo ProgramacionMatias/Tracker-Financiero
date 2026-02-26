@@ -15,66 +15,66 @@ export class Transaction extends Model {
         primaryKey: true,
         defaultValue: DataType.UUIDV4,
     })
-    id!: string;
+    declare id: string;
 
     @ForeignKey(() => User)
     @Column({
         type: DataType.UUID,
         allowNull: false,
     })
-    userId!: string;
+    declare userId: string;
 
     @BelongsTo(() => User)
-    user!: User;
+    declare user: User;
 
     @ForeignKey(() => Category)
     @Column({
         type: DataType.UUID,
         allowNull: false,
     })
-    categoryId!: string;
+    declare categoryId: string;
 
     @BelongsTo(() => Category)
-    category!: Category;
+    declare category: Category;
 
     @ForeignKey(() => Goal)
     @Column({
         type: DataType.UUID,
         allowNull: true, // Nullable porque no todas las transacciones van a una meta
     })
-    goalId!: string | null;
+    declare goalId: string | null;
 
     @BelongsTo(() => Goal)
-    goal!: Goal;
+    declare goal: Goal;
 
     @Column({
         type: DataType.DECIMAL(12, 2),
         allowNull: false,
     })
-    amount!: number;
+    declare amount: number;
 
     @Column({
         type: DataType.ENUM('INCOME', 'EXPENSE', 'SAVING'),
         allowNull: false,
     })
-    type!: TransactionType;
+    declare type: TransactionType;
 
     @Column({
         type: DataType.DATE,
         allowNull: false,
     })
-    date!: Date;
+    declare date: Date;
 
     @Column({
         type: DataType.STRING(255),
         allowNull: true,
     })
-    description!: string;
+    declare description: string;
 
     @Column({
         type: DataType.BOOLEAN,
         allowNull: false,
         defaultValue: false,
     })
-    isFixedMonthly!: boolean;
+    declare isFixedMonthly: boolean;
 }
