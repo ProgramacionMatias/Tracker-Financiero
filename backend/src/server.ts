@@ -3,7 +3,7 @@ import colors from 'colors'
 import morgan from 'morgan'
 import cors from 'cors'
 import { db } from './config/db'
-import productRoutes from './routes/product'
+
 
 
 async function connectDB() {
@@ -28,6 +28,11 @@ app.use(morgan('dev'))
 app.use(express.json())
 
 // Rutas
-app.use('/api/products', productRoutes)
+import transaccionRoutes from './routes/transaccionRoutes';
+import usuarioRoutes from './routes/usuarioRoutes';
+import categoriaRoutes from './routes/categoriaRoutes';
 
+app.use('/api/transacciones', transaccionRoutes);
+app.use('/api/usuarios', usuarioRoutes);
+app.use('/api/categorias', categoriaRoutes);
 export default app

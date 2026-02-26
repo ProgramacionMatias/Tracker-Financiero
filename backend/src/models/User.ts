@@ -13,13 +13,13 @@ export class User extends Model {
         primaryKey: true,
         defaultValue: DataType.UUIDV4,
     })
-    id!: string;
+    declare id: string;
 
     @Column({
         type: DataType.STRING(100),
         allowNull: false,
     })
-    name!: string;
+    declare name: string;
 
     @Column({
         type: DataType.STRING(255),
@@ -29,27 +29,27 @@ export class User extends Model {
             isEmail: true,
         },
     })
-    email!: string;
+    declare email: string;
 
     @Column({
         type: DataType.STRING,
         allowNull: false,
     })
-    passwordHash!: string;
+    declare passwordHash: string;
 
     @Default('USD')
     @Column({
         type: DataType.STRING(3),
         allowNull: false,
     })
-    currency!: string;
+    declare currency: string;
 
     @HasMany(() => Transaction)
-    transactions!: Transaction[];
+    declare transactions: Transaction[];
 
     @HasMany(() => Category)
-    categories!: Category[];
+    declare categories: Category[];
 
     @HasMany(() => Goal)
-    goals!: Goal[];
+    declare goals: Goal[];
 }

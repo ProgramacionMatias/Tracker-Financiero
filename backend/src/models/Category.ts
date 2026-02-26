@@ -14,42 +14,42 @@ export class Category extends Model {
         primaryKey: true,
         defaultValue: DataType.UUIDV4,
     })
-    id!: string;
+    declare id: string;
 
     @ForeignKey(() => User)
     @Column({
         type: DataType.UUID,
         allowNull: true, // Si es null, es una categoría global/por defecto
     })
-    userId!: string | null;
+    declare userId: string | null;
 
     @BelongsTo(() => User)
-    user!: User;
+    declare user: User;
 
     @Column({
         type: DataType.STRING(100),
         allowNull: false,
     })
-    name!: string;
+    declare name: string;
 
     @Column({
         type: DataType.ENUM('INCOME', 'EXPENSE', 'SAVING'),
         allowNull: false,
     })
-    type!: CategoryType;
+    declare type: CategoryType;
 
     @Column({
         type: DataType.STRING(7),
         allowNull: true,
     })
-    color!: string;
+    declare color: string;
 
     @Column({
         type: DataType.STRING(50),
         allowNull: true,
     })
-    icon!: string;
+    declare icon: string;
 
     @HasMany(() => Transaction)
-    transactions!: Transaction[];
+    declare transactions: Transaction[];
 }
